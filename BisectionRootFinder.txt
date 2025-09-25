@@ -1,0 +1,42 @@
+public class BisectionRootFinder {
+  
+    public static double f(double x) {
+        return x * x - 5 * x + 6;
+    }
+
+    public static void main(String[] args) {
+       
+        double a = 1.0;
+        double b = 2.5;
+        double tolerance = 0.0001;
+        int maxIterations = 100; // Prevent infinite loops
+
+       
+        if (f(a) * f(b) >= 0) {
+            System.out.println("No root exists in the given interval or invalid interval.");
+            return;
+        }
+
+        
+        double c;
+        for (int i = 0; i < maxIterations; i++) {
+            
+
+           
+            if (Math.abs(f(c)) < tolerance || (b - a) / 2 < tolerance) {
+                System.out.printf("Root found at x = %.6f\n", c);
+                System.out.printf("f(%.6f) = %.6f\n", c, f(c));
+                return;
+            }
+
+            
+            if (f(c) * f(a) < 0) {
+                b = c; // Root is in [a, c]
+            } else {
+                a = c; // Root is in [c, b]
+            }
+        }
+
+        System.out.println("Method failed to converge within " + maxIterations + " iterations.");
+    }
+}
